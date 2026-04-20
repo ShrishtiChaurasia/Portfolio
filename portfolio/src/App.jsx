@@ -1,21 +1,23 @@
-import "./App.css";
-import Footer from "./components/Footer.jsx";
-import Hero from "./components/Hero.jsx";
-import Navbar from "./components/Navbar.jsx";
-import Services from "./components/Services.jsx";
-import About from "./components/About.jsx";
-import Project from "./components/Projects.jsx";
-import Contact from "./components/Contact.jsx";
+import { Routes, Route } from 'react-router-dom';
+import Navbar from './components/Navbar';
+import Footer from './components/Footer';
+import Home from './pages/Home';
+import Projects from './pages/Projects';
+import Rules from './pages/Rules';
+import Apply from './pages/Apply';
 
 function App() {
   return (
-    <div>
+    <div className="flex flex-col min-h-screen">
       <Navbar />
-      <Hero />
-      <About />
-      <Services />
-      <Project />
-      <Contact />
+      <main className="flex-grow pt-20"> {/* pt-20 to account for fixed navbar */}
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/projects" element={<Projects />} />
+          <Route path="/rules" element={<Rules />} />
+          <Route path="/apply" element={<Apply />} />
+        </Routes>
+      </main>
       <Footer />
     </div>
   );
