@@ -1,7 +1,20 @@
 import { motion } from 'framer-motion';
-import { AlertTriangle, Info, CheckCircle, FileText, Ban } from 'lucide-react';
+import { AlertTriangle, Info, CheckCircle, FileText, Ban, Minus, Gavel } from 'lucide-react';
 
 const Rules = () => {
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: { staggerChildren: 0.1 }
+    }
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, x: -20 },
+    visible: { opacity: 1, x: 0, transition: { duration: 0.5 } }
+  };
+
   const writingRules = [
     "Over Writing / Cutting / Joint Letter / Spelling Mistake is not Allowed.",
     "Use of Whitener / Eraser / Staple / Pencil & Blade is not Allowed (Use only Blue ball pen).",
@@ -24,77 +37,123 @@ const Rules = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-slate-50 pt-12 pb-24">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-slate-50 pt-20 pb-32">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="text-center mb-16">
-          <h1 className="text-4xl md:text-5xl font-bold font-heading mb-6">Rules & <span className="text-brand-600">Guidelines</span></h1>
-          <p className="text-lg text-slate-600 max-w-2xl mx-auto">
-            Strict adherence to the formatting and submission rules ensures your project is approved and you receive your payout without delay.
-          </p>
+        <div className="text-center mb-24 relative">
+          <motion.div
+            initial={{ scale: 0.9, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ duration: 0.8 }}
+          >
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-rose-100 text-rose-700 font-bold text-xs tracking-tighter uppercase mb-6 border border-rose-200">
+              <Gavel size={14} />
+              <span>Standard Compliance Protocol</span>
+            </div>
+            <h1 className="text-5xl md:text-7xl font-bold font-display mb-8 text-slate-950">Rules & <span className="text-gradient">Guidelines</span></h1>
+            <p className="text-xl text-slate-500 max-w-2xl mx-auto font-medium leading-relaxed">
+              To maintain the integrity of our projects and ensure timely payouts, all candidates must follow these strict operational guidelines.
+            </p>
+          </motion.div>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-8 mb-12">
-          {/* Writing Rules */}
+        <div className="grid lg:grid-cols-3 gap-8 mb-20">
+          {/* Writing Rules - Spans 2 columns */}
           <motion.div 
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            className="bg-white p-8 rounded-3xl shadow-sm border border-slate-200"
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            className="lg:col-span-2 bg-white p-12 rounded-[3.5rem] shadow-soft border border-slate-100"
           >
-            <div className="flex items-center gap-3 mb-6 pb-4 border-b border-slate-100">
-              <div className="p-2 bg-indigo-100 text-indigo-600 rounded-lg">
-                <FileText size={24} />
+            <div className="flex items-center gap-6 mb-12">
+              <div className="p-4 bg-indigo-600 text-white rounded-3xl shadow-xl shadow-indigo-500/20">
+                <FileText size={32} />
               </div>
-              <h2 className="text-2xl font-bold font-heading">Paper Writing Rules</h2>
+              <div>
+                <h2 className="text-3xl font-bold font-display text-slate-950">Paper Writing Rules</h2>
+                <p className="text-slate-400 font-medium">Standards for script accuracy and formatting</p>
+              </div>
             </div>
-            <ul className="space-y-4">
+            
+            <div className="grid sm:grid-cols-2 gap-x-12 gap-y-6">
               {writingRules.map((rule, idx) => (
-                <li key={idx} className="flex gap-3 text-slate-700">
-                  <CheckCircle className="text-indigo-500 shrink-0 mt-0.5" size={18} />
-                  <span>{rule}</span>
-                </li>
+                <motion.div key={idx} variants={itemVariants} className="flex gap-4 group">
+                  <div className="mt-1.5 shrink-0 w-5 h-5 rounded-full bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white transition-all">
+                    <Minus size={12} />
+                  </div>
+                  <span className="text-slate-600 font-medium leading-relaxed group-hover:text-slate-900 transition-colors">{rule}</span>
+                </motion.div>
               ))}
-            </ul>
+            </div>
           </motion.div>
 
           {/* Submission and Strict Policies */}
           <div className="space-y-8">
             <motion.div 
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              className="bg-white p-8 rounded-3xl shadow-sm border border-slate-200"
+              initial={{ opacity: 0, scale: 0.95 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              className="bg-white p-10 rounded-[3rem] shadow-soft border border-slate-100"
             >
-              <div className="flex items-center gap-3 mb-6 pb-4 border-b border-slate-100">
-                <div className="p-2 bg-brand-100 text-brand-600 rounded-lg">
+              <div className="flex items-center gap-4 mb-8">
+                <div className="p-3 bg-brand-100 text-brand-600 rounded-2xl">
                   <Info size={24} />
                 </div>
-                <h2 className="text-2xl font-bold font-heading">Submission Rules</h2>
+                <h2 className="text-2xl font-bold font-display text-slate-950">Submission</h2>
               </div>
-              <ul className="space-y-4">
+              <ul className="space-y-6">
                 {submissionRules.map((rule, idx) => (
-                  <li key={idx} className="flex gap-3 text-slate-700">
-                    <div className="w-1.5 h-1.5 rounded-full bg-brand-500 shrink-0 mt-2"></div>
-                    <span>{rule}</span>
+                  <li key={idx} className="flex gap-4">
+                    <div className="bg-brand-500 w-1.5 h-1.5 rounded-full shrink-0 mt-2.5"></div>
+                    <span className="text-slate-600 font-medium text-sm leading-relaxed">{rule}</span>
                   </li>
                 ))}
               </ul>
             </motion.div>
 
             <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="bg-rose-50 p-8 rounded-3xl border border-rose-200"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="bg-rose-50 p-10 rounded-[3rem] border border-rose-200 relative overflow-hidden group"
             >
-              <div className="flex items-center gap-3 mb-4">
-                <Ban className="text-rose-600" size={24} />
-                <h2 className="text-xl font-bold font-heading text-rose-900">Strict Non-Refund Policy</h2>
+              <div className="absolute top-0 right-0 w-32 h-32 bg-rose-200/50 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 group-hover:scale-150 transition-transform"></div>
+              <div className="relative z-10">
+                <div className="flex items-center gap-4 mb-6">
+                  <div className="bg-rose-600 text-white p-2 rounded-xl">
+                    <Ban size={24} />
+                  </div>
+                  <h2 className="text-2xl font-bold font-display text-rose-950">Critical Policy</h2>
+                </div>
+                <p className="text-rose-800 leading-relaxed font-bold text-lg mb-4">
+                  STRICT NON-REFUNDABLE TERMS
+                </p>
+                <p className="text-rose-700/80 leading-relaxed font-medium text-sm">
+                   Any late submissions, cancellations, or projects with excessive mistakes will result in forfeiture of the security deposit. We do not offer second chances or partial payments for non-compliant work.
+                </p>
               </div>
-              <p className="text-rose-800 leading-relaxed font-medium">
-                If the project is cancelled, submitted late, incomplete, or contains many mistakes, the SECURITY DEPOSIT WILL NOT BE REFUNDABLE. No second chance and no payment will be allowed.
-              </p>
             </motion.div>
           </div>
         </div>
+
+        {/* Call to Action Footer */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          className="text-center bg-slate-950 p-16 rounded-[4rem] text-white shadow-2xl relative overflow-hidden"
+        >
+           <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-indigo-900/50 to-transparent"></div>
+           <div className="relative z-10 max-w-2xl mx-auto">
+              <h2 className="text-3xl md:text-5xl font-bold font-display mb-6">Ready to comply?</h2>
+              <p className="text-indigo-200 mb-10 font-medium">Once you understand the rules, we can begin the material dispatch process. Your journey to stable income starts with professional discipline.</p>
+              <div className="flex items-center justify-center gap-4">
+                <CheckCircle className="text-emerald-400" />
+                <span className="text-lg font-bold">I have read and agree to all rules.</span>
+              </div>
+           </div>
+        </motion.div>
 
       </div>
     </div>
