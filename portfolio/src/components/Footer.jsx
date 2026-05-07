@@ -39,8 +39,12 @@ const Footer = () => {
             </li>
             <li className="flex items-center gap-3">
               <Mail className="text-brand-500 shrink-0" size={18} />
-              <span>info@pesolutions.co.in</span>
+              <span>mindsolutionworklimited2711@gmail.com</span>
             </li>
+             <li className="flex items-center gap-3">
+      <Phone className="text-brand-500 shrink-0" size={18} />
+      <span> 9458675006</span>
+    </li>
           </ul>
         </div>
       </div>
